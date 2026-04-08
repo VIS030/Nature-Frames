@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NatureFrames — Capturing the Beauty of Nature</title>
+
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">NF</a>
+    <ul class="nav-links">
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Photography Portfolio</p>
+      <h1 class="hero-title reveal">
+        <span class="title-line">Nature</span>
+        <span class="title-line italic">Frames</span>
+      </h1>
+      <p class="hero-subtitle reveal">Capturing the beauty of nature — one frame at a time</p>
+      <a href="#gallery" class="btn-primary reveal">
+        <span>Explore Gallery</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header fade-in">
+      <p class="section-eyebrow">The Collection</p>
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-desc">Moments frozen in time, landscapes that breathe.</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="sunset">Sunset</button>
+      <button class="filter-btn" data-filter="mountains">Mountains</button>
+      <button class="filter-btn" data-filter="rain">Rain</button>
+      <button class="filter-btn" data-filter="forest">Forest</button>
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- Card 1 -->
+      <div class="gallery-card fade-in" data-category="sunset" data-title="Golden Hour" data-location="Santorini, Greece">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=700&q=80&auto=format&fit=crop" alt="Golden Hour Sunset" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Sunset</p>
+            <h3 class="card-title">Golden Hour</h3>
+            <p class="card-loc">Santorini, Greece</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gallery-card fade-in" data-category="mountains" data-title="Above the Clouds" data-location="Swiss Alps, Switzerland">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80&auto=format&fit=crop" alt="Swiss Alps" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Mountains</p>
+            <h3 class="card-title">Above the Clouds</h3>
+            <p class="card-loc">Swiss Alps, Switzerland</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gallery-card fade-in" data-category="forest" data-title="Into the Wild" data-location="Olympic Rainforest, USA">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=80&auto=format&fit=crop" alt="Forest Path" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Forest</p>
+            <h3 class="card-title">Into the Wild</h3>
+            <p class="card-loc">Olympic Rainforest, USA</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="gallery-card fade-in" data-category="rain" data-title="After the Storm" data-location="Black Forest, Germany">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1515041219749-89347f83291a?w=700&q=80&auto=format&fit=crop" alt="Rainy Forest" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Rain</p>
+            <h3 class="card-title">After the Storm</h3>
+            <p class="card-loc">Black Forest, Germany</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="gallery-card fade-in" data-category="sunset" data-title="Crimson Dusk" data-location="Sahara Desert, Morocco">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&q=80&auto=format&fit=crop" alt="Desert Sunset" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Sunset</p>
+            <h3 class="card-title">Crimson Dusk</h3>
+            <p class="card-loc">Sahara Desert, Morocco</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="gallery-card fade-in" data-category="mountains" data-title="Frozen Peaks" data-location="Patagonia, Chile">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700&q=80&auto=format&fit=crop" alt="Snow Mountains" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Mountains</p>
+            <h3 class="card-title">Frozen Peaks</h3>
+            <p class="card-loc">Patagonia, Chile</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="gallery-card fade-in" data-category="forest" data-title="Emerald Cathedral" data-location="Daintree Rainforest, Australia">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=80&auto=format&fit=crop" alt="Rainforest" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Forest</p>
+            <h3 class="card-title">Emerald Cathedral</h3>
+            <p class="card-loc">Daintree Rainforest, Australia</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="gallery-card fade-in" data-category="rain" data-title="Silver Drops" data-location="Kerala, India">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=700&q=80&auto=format&fit=crop" alt="Rain Drops" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Rain</p>
+            <h3 class="card-title">Silver Drops</h3>
+            <p class="card-loc">Kerala, India</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="gallery-card fade-in" data-category="mountains" data-title="Valley of Mist" data-location="Himalayas, Nepal">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&auto=format&fit=crop" alt="Himalayan Valley" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Mountains</p>
+            <h3 class="card-title">Valley of Mist</h3>
+            <p class="card-loc">Himalayas, Nepal</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="gallery-card fade-in" data-category="sunset" data-title="Last Light" data-location="Maldives">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=700&q=80&auto=format&fit=crop" alt="Maldives Sunset" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Sunset</p>
+            <h3 class="card-title">Last Light</h3>
+            <p class="card-loc">Maldives</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="gallery-card fade-in" data-category="forest" data-title="Ancient Groves" data-location="Redwood, California">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=700&q=80&auto=format&fit=crop" alt="Redwood Forest" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Forest</p>
+            <h3 class="card-title">Ancient Groves</h3>
+            <p class="card-loc">Redwood, California</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="gallery-card fade-in" data-category="rain" data-title="Monsoon Veil" data-location="Western Ghats, India">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700&q=80&auto=format&fit=crop" alt="Monsoon" loading="lazy" />
+          <div class="card-overlay">
+            <p class="card-cat">Rain</p>
+            <h3 class="card-title">Monsoon Veil</h3>
+            <p class="card-loc">Western Ghats, India</p>
+            <button class="card-zoom" aria-label="View photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8v6M8 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.gallery-grid -->
+  </section>
+
+  <!-- ========== FEATURED PHOTO SECTION ========== -->
+  <section class="featured-section" id="featured">
+    <div class="featured-inner fade-in">
+      <div class="featured-text">
+        <p class="section-eyebrow">Editor's Pick</p>
+        <h2 class="section-title">Featured<br/><em>Shot</em></h2>
+        <div class="featured-divider"></div>
+        <p class="featured-caption">
+          "Standing at 5,364 metres, the Kala Patthar ridge offers a view of Everest that no photograph can truly do justice — only the silence and cold and wonder are real."
+        </p>
+        <div class="featured-meta">
+          <div class="meta-item">
+            <span class="meta-label">Location</span>
+            <span class="meta-value">Kala Patthar, Nepal</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Time</span>
+            <span class="meta-value">Sunrise, 05:47 AM</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value">Mountains · Sunrise</span>
+          </div>
+        </div>
+      </div>
+      <div class="featured-img-wrap">
+        <div class="featured-frame">
+          <img
+            src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1000&q=85&auto=format&fit=crop"
+            alt="Sunrise in the Himalayas"
+            loading="lazy"
+          />
+          <div class="featured-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Featured
+          </div>
+        </div>
+        <p class="featured-img-caption">Sunrise in the Himalayas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about-section" id="about">
+    <div class="about-inner fade-in">
+      <div class="about-deco">
+        <div class="deco-line"></div>
+        <div class="deco-circle"></div>
+      </div>
+      <div class="about-content">
+        <p class="section-eyebrow">The Story</p>
+        <h2 class="section-title">About<br/><em>NatureFrames</em></h2>
+        <p class="about-text">
+          NatureFrames is a personal photography project focused on capturing peaceful moments of nature — the warm palette of a sunrise, the quiet drama of rain on leaves, the indifferent scale of mountains, and the deep, breathing stillness of old-growth forests.
+        </p>
+        <p class="about-text">
+          Every photo here is taken without manipulation — no artificial skies, no composites. Just a camera, the right moment, and patience. Nature does all the work.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">400+</span>
+            <span class="stat-label">Photos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">5</span>
+            <span class="stat-label">Years</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT / FOOTER SECTION ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3 class="footer-logo">NatureFrames</h3>
+        <p class="footer-tagline">Every moment in nature is a frame worth capturing.</p>
+      </div>
+
+      <div class="footer-links">
+        <p class="footer-connect-label">Connect</p>
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <!-- Email -->
+          <a href="mailto:hello@natureframes.com" class="social-link" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>Email</span>
+          </a>
+          <!-- GitHub -->
+          <a href="#" class="social-link" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© NatureFrames · All rights reserved · Made with <span class="heart">♥</span> for the wild</p>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrap">
+        <img src="" alt="" id="lightboxImg" />
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-cat" id="lightboxCat"></span>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-loc" id="lightboxLoc">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="lightboxLocText"></span>
+        </p>
+        <p class="lightbox-counter"><span id="lightboxCurrent">1</span> / <span id="lightboxTotal">1</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
